@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+
+<script type="text/javascript">
+    var fruits = [];
+    var maxIndex = 10000000;
+
+    for (var i = 0; i < maxIndex; i++) {
+        var input = prompt('Masukkan nama buah (Ketik "stop" untuk selesai):');
+
+        if (input === null || input.toLowerCase() === 'stop') {
+            break;
+        }
+
+        fruits.push(input);
+    }
+
+    console.log('Daftar buah yang disimpan');
+    console.log(fruits);
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+
+<script type="text/javascript">
+    var pokemons = [
+        {
+            name : 'Pikachu',
+            type : 'Electric type',
+            age : 3
+        },
+        {
+            name : 'Squirtle',
+            type : 'Water type',
+            age : 2
+        },
+        {
+            name : 'Lapras',
+            type : 'Water type',
+            age : 4
+        }
+    ];
+    
+    pokemons.forEach(function(element, index) {
+        console.log("Pokemon " + (index + 1), element);
+    });
+</script>
+    
+</body>
+</html>

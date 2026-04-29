@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+
+<script type="text/javascript">
+    var userScore = 0;
+    var computerScore = 0;
+
+    for (var counter = 1; counter <= 3; counter++) {
+        var input = prompt('Ronde ' + counter + ': Pilih gunting/batu/kertas');
+        var randomChoice = Math.floor(Math.random() * 3) + 1;
+        
+        var computerChoice = (randomChoice === 1) ? 'gunting' : (randomChoice === 2) ? 'batu' : 'kertas';
+        var roundResult = "";
+
+        if (input === computerChoice) {
+            roundResult = "Tie";
+        } else if (
+            (input === 'gunting' && computerChoice === 'kertas') ||
+            (input === 'batu' && computerChoice === 'gunting') ||
+            (input === 'kertas' && computerChoice === 'batu')
+        ) {
+            roundResult = "User Wins";
+            userScore++;
+        } else {
+            roundResult = "Computer Wins";
+            computerScore++;
+        }
+
+        console.log('User ' + input + ' VS Computer ' + computerChoice + ' = ' + roundResult);
+    }
+
+    var finalWinner = "";
+    if (userScore > computerScore) {
+        finalWinner = "User wins the game !";
+    } else if (computerScore > userScore) {
+        finalWinner = "Computer wins the game !";
+    } else {
+        finalWinner = "It's a tie";
+    }
+
+    console.log(finalWinner);
+</script>
+
+</body>
+</html>
