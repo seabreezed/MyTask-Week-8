@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <h1 id="counter">0</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+
+<script type="text/javascript">
+    let myInterval = null;
+    let count = 0;
+
+    const btnStart = document.getElementById("start");
+    const btnStop = document.getElementById("stop");
+    const btnReset = document.getElementById("reset");
+    const display = document.getElementById("counter");
+
+    btnStart.addEventListener("click", function () {
+        if (myInterval === null) {
+            myInterval = setInterval(counter, 1000);
+        }
+    });
+
+    btnStop.addEventListener("click", function () {
+        clearInterval(myInterval);
+        myInterval = null;
+    });
+
+    btnReset.addEventListener("click", function() {
+        clearInterval(myInterval);
+        myInterval = null; 
+        count = 0;
+        document.getElementById("counter").innerHTML = count;
+    });
+
+    function counter() {
+        count++;
+        document.getElementById("counter").innerHTML = count;
+    }
+
+</script>
+    
+</body>
+</html>

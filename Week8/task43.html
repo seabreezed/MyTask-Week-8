@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <button id="mundur" onclick="btnMundur()">Mundur</button>
+    <button id="maju" onclick="btnMaju()">Maju</button><br><br>
+    <img id="image" src="" alt="carousel">
+
+<script type="text/javascript">
+    const urls = [
+        'https://news-northeastern-edu.translate.goog/wp-content/uploads/2025/09/Spongebob1400.jpg?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=imgs',
+        'https://ew.com/thmb/k4oZ2SPzYCi5ZVStK-b276-q7E0=/2000x0/filters:no_upscale():max_bytes(150000):strip_icc()/adventure-time-2000-a86fd3747e0a476db250add2fa5ad633.jpg',
+        'https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/suevenmoredapper.png',
+        'https://superawesomevectors.com/wp-content/uploads/2024/07/starfire-teen-titans-go-free-vector.jpg',
+        'https://akcdn.detik.net.id/visual/2021/01/07/rowan-atkinson_169.jpeg?w=900&q=90'
+    ];
+
+    var index = 0;
+
+    const images = document.getElementById("image");
+
+    function showImage() {
+        images.src = urls[index];
+    }
+
+    showImage();
+
+    function btnMaju() {
+        if(index < urls.length -1) {
+            index++;
+            showImage();
+        }
+    }
+
+    function btnMundur() {
+        if(index > 0) {
+            index--;
+            showImage();
+        }
+    }
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+
+<body>
+    <img src="" alt="can't load" id="number1" style="height: 100px; width: 100px;">
+    <img src="" alt="can't load" id="operator" style="height: 100px; width: 100px;"> 
+    <img src="" alt="can't load" id="number2" style="height: 100px; width: 100px;"><br><br>
+    <input type="number" id="userAnswer" placeholder="Masukkan hasil">
+    <button id="login">Login</button>
+    <h2 id="feedback"></h2>
+
+
+
+<script type="text/javascript">
+    const numbers = [
+        'https://www.pngall.com/wp-content/uploads/2016/04/0-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/1-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/2-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/3-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/4-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/5-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/6-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/7-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/8-Number-PNG.png',
+        'https://www.pngall.com/wp-content/uploads/2016/04/9-Number-PNG.png'
+    ];
+
+    const operators = [
+        'https://images.icon-icons.com/916/PNG/512/Plus_icon-icons.com_71848.png',
+        'https://images.icon-icons.com/1674/PNG/512/minus_111123.png'
+    ];
+
+    const number1 = document.getElementById("number1");
+    const number2 = document.getElementById("number2");
+    const operator = document.getElementById("operator");
+    const userAnswer = document.getElementById("userAnswer");
+    const feedback = document.getElementById("feedback");
+    const btnLogin = document.getElementById("login");
+
+    let correctAnswer = 0;
+
+    function showChapta() {
+
+        let random1 = Math.floor(Math.random() * numbers.length);
+        let random2 = Math.floor(Math.random() * numbers.length);
+        let random3 = Math.floor(Math.random() * operators.length);
+
+        number1.src = numbers[random1];
+        number2.src = numbers[random2];
+        operator.src = operators[random3]; 
+        
+        if (random3 === 0) {
+            correctAnswer = random1 + random2;
+        } else { 
+            correctAnswer = random1 - random2;
+        }
+    };
+
+    showChapta();
+
+    btnLogin.addEventListener("click", function() {
+        const input = parseInt(userAnswer.value);
+
+        if (input === correctAnswer) {
+            feedback.innerHTML = 'CAPTCHA is VALID!'
+        } else {
+            feedback.innerHTML = 'CAPTCHA is INVALID!'
+            showChapta();
+        }
+    });
+</script>
+    
+</body>
+</html>
